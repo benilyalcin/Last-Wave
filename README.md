@@ -4,7 +4,6 @@ EEE303 Programming with Python for Engineers dersi grup projesi (Gazi Üniversit
 
 Brotato'dan esinlenen, yukarıdan bakışlı 2D bir hayatta kalma oyunu. Oyuncu WASD ile hareket eder, silah en yakın meyve düşmana otomatik ateş eder. Her dalga 30 saniye sürer; dalga aralarında kazanılan altınla marketten güçlendirme alınır.
 
-**Grup:** Alp Karakuzu, Benil Yalçın, Nisanur Emiroğlu, Yavuz Emre Taşdemir
 
 ## Çalıştırma
 
