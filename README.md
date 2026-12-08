@@ -13,7 +13,7 @@ cd eee303_game
 python main.py
 ```
 
-Oyun başlamadan önce konsoldan isim ve zorluk (1 kolay, 2 normal, 3 zor) sorulur.
+Oyun başlamadan önce konsoldan oyuncunun adı sorulur. Oyun sonsuzdur: her dalga biraz daha zorlaşır, can bitince oyun biter.
 
 ## Kontroller
 
@@ -31,3 +31,4 @@ Oyun başlamadan önce konsoldan isim ve zorluk (1 kolay, 2 normal, 3 zor) sorul
 - `functions.py` – oyun mantığı
 - `settings.py` – sabitler, denge ayarları, market tablosu
 - `images/` – karakter, düşman ve arka plan çizimleri
+- `sounds/` – arka plan müziği (Pixabay, telifsiz: "Retro Game", The_Mountain)
