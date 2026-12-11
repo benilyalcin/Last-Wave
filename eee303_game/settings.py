@@ -102,13 +102,10 @@ SHOP_ITEMS = {
     "2": {"name": "Speed", "effect": "+1 Speed", "flavor": "New sneakers!", "price": 3, "color": BLUE},
     "3": {"name": "Rapid Fire", "effect": "-0.1s Reload", "flavor": "Sugar rush!", "price": 7, "color": ORANGE},
     "4": {"name": "Health", "effect": "+3 Max HP", "flavor": "A bigger heart", "price": 3, "color": GREEN},
-    "5": {"name": "Heal", "effect": "Full HP", "flavor": "Fruit salad time!", "price": 10, "color": PINK},
+    "5": {"name": "Heal", "effect": "+1 HP", "flavor": "Fruit salad time!", "price": 2, "color": PINK},
 }
-PRICE_INCREASE_EVERY = 3    # her 3 dalgada bir Heal dışındaki fiyatlar artar
+PRICE_INCREASE_EVERY = 3    # her 3 dalgada bir tüm fiyatlar artar
 PRICE_INCREASE = 1          # her artışta fiyatlara eklenen altın
-HEAL_PRICE_DROP_EVERY = 5   # Heal ise her 5 dalgada bir ucuzlar
-HEAL_PRICE_DROP = 4         # her ucuzlamada düşülen altın: 10 -> 6 -> 3
-MIN_HEAL_PRICE = 3          # Heal bundan daha ucuz olamaz
 
 # ---------------- Müzik ----------------
 # Kaynak: Pixabay (telifsiz) - "Retro Game", The_Mountain

@@ -83,12 +83,15 @@ def draw_background(screen, frames, now):
 
 
 # Arka plan müziğini başlatır.
-# Müzik dosyası yoksa veya bilgisayarda ses sistemi açılamadıysa oyun müziksiz çalışır (çökmez).
+# Müzik dosyası yoksa veya bilgisayarda ses sistemi açılamadıysa pygame hata verir.
+# try/except bu hatayı yakalar: program çökmez, oyun müziksiz devam eder.
 def play_music():
-    if os.path.exists(settings.MUSIC_FILE) and pygame.mixer.get_init():
+    try:
         pygame.mixer.music.load(settings.MUSIC_FILE)
         pygame.mixer.music.set_volume(settings.MUSIC_VOLUME)
         pygame.mixer.music.play(-1)     # -1: müzik bitince baştan başlar (sonsuz tekrar)
+    except pygame.error:
+        print("Music could not be loaded, the game continues without music.")
 
 
 # ---------------- Oyuncu ----------------
@@ -416,15 +419,9 @@ def check_enemy_bullet_hits(enemy_bullets, player, now):
 # ---------------- Market ----------------
 
 # Bir özelliğin o anki fiyatını hesaplar:
-# - Heal her HEAL_PRICE_DROP_EVERY dalgada bir ucuzlar: 10 -> 6 -> 3 (MIN_HEAL_PRICE'ın altına inmez)
-# - diğer özellikler her PRICE_INCREASE_EVERY dalgada bir pahalanır. Örnek: Power 4 -> 5 -> 6 ...
+# her PRICE_INCREASE_EVERY dalgada bir fiyat artar. Örnek: Power 4 -> 5 -> 6 ...
 def get_price(key, wave):
-    if key == "5":      # Heal
-        price = settings.SHOP_ITEMS[key]["price"] - settings.HEAL_PRICE_DROP * (wave // settings.HEAL_PRICE_DROP_EVERY)
-        if price < settings.MIN_HEAL_PRICE:
-            price = settings.MIN_HEAL_PRICE
-    else:               # diğer özellikler
-        price = settings.SHOP_ITEMS[key]["price"] + settings.PRICE_INCREASE * (wave // settings.PRICE_INCREASE_EVERY)
+    price = settings.SHOP_ITEMS[key]["price"] + settings.PRICE_INCREASE * (wave // settings.PRICE_INCREASE_EVERY)
     return price
 
 
@@ -461,7 +458,7 @@ def buy_upgrade(player, key, wave):
         player["max_hp"] += 3
         player["hp"] += 3           # mevcut can da 3 artar
     else:   # "5"
-        player["hp"] = player["max_hp"]
+        player["hp"] += 1           # can 1 artar (örnek: 16/20 -> 17/20)
     return "Bought: " + item["name"]
 
 
